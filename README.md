@@ -64,6 +64,12 @@ An Adapter is bound to one **Target Specification** (the GovStack specification 
 
 - **Requirement numbers.** All requirements are `DRAFT` with an empty `id`. A working label (EXP-1, MAP-1, ...) is kept as a YAML comment above each requirement, as in `bb-file-management` v0.6.
 - **Framework fields.** Functionality files use `description`, `realises`, `conformance`, `extension`, `interaction` and `contract` from the Specification Framework branch above. `mutability` is not yet set.
-- **Contracts elsewhere.** Most `SERVICE_API` requirements are exercised through the Target Specification's API, so they name a `contract` and leave `api_operation_id` empty. Only the descriptor and health operations live in `resources/api.yml`.
+- **Contracts elsewhere.** Most `SERVICE_API` requirements are exercised through the Target Specification's API and leave `api_operation_id` empty. The requirement text or documentation describes references that depend on the target specification or adapted product. Only the descriptor and health operations live in `resources/api.yml`.
 - **No product names** in the introduction or requirements. Kinds of software are named in the market assessment and the implementation guide.
 - **Not yet written.** `test` fields, mutability, CFR requirement numbers.
+
+## Rendered specification
+
+The workflow builds this draft with the shared GovStack renderer. To view a pull request, download and extract `adapter-specification-preview` from its Actions run. In the extracted directory, run `python3 -m http.server 8000 --bind 127.0.0.1` and open `http://127.0.0.1:8000/bb-adapter/`.
+
+A repository maintainer enables publication once by selecting **GitHub Actions** under **Settings → Pages → Source**. After that, pushes to `main` publish the [unofficial preview](https://govstackworkinggroup.github.io/bb-adapter/). A maintainer can also run **Build and publish the Adapter specification** on `main` from the Actions tab.

@@ -1,0 +1,5 @@
+references:
+  - id: adapter
+    page: resources/api.md
+    contract: resources/api.yml
+    role: normative

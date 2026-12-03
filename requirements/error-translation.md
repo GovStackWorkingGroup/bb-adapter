@@ -12,7 +12,7 @@ requirements:
     level: REQUIRED
     observability: OBSERVABLE
     interaction: SERVICE_API
-    contract: The Target Specification's error model; IETF RFC 9457 where the Target Specification defines none
+    contract: https://www.rfc-editor.org/rfc/rfc9457
     statement: "The Adapter returns every error in the error format the Target Specification defines."
     documentation: |
       Condition: where the Target Specification defines no error format, the Adapter uses Problem Details

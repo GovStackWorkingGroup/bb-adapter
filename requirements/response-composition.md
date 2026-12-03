@@ -32,29 +32,13 @@ requirements:
       returns that instead.
     api_operation_id:
     test:
-  # CMP-3 (working label; the number is issued on acceptance)
-  - id:
-    status: DRAFT
-    level: REQUIRED
-    observability: AUDITABLE
-    interaction: CONSUMED_API
-    statement: "The Adapter makes at most one state-changing call to the Native API for each request."
-    documentation: |
-      Condition: several state-changing calls are allowed when the Native API executes them as one atomic
-      transaction, such as a batch or transaction endpoint.
-      Two independent writes cannot be made safely in one synchronous exchange: if the second fails, the first
-      must be compensated. That is the job of the Workflow Building Block. A composed operation may read as
-      often as it needs, and write once.
-      Evidence: the native calls listed for each composed operation in the Mapping Specification.
-    api_operation_id:
-    test:
 ---
 
 # Description
 
 Some products spread what the Target Specification treats as one resource over several of their own: a patient and their appointments, a document and its permissions. Response Composition lets an Adapter gather them in one exchange. It is the third class of adaptor in GovStack Architecture 1.0.0, and the 2023 *Adaptor Concept* gives the example of a single GraphQL query answered by two REST calls.
 
-CMP-3 is where an Adapter ends and Workflow begins. Reads compose safely; writes do not, because a failure halfway leaves the Adapted Product in a state nobody asked for.
+A composed operation may read as often as it needs, but it still writes at most once: the single-write rule (EXP-8) is part of the core and applies to every Adapter. Reads compose safely; writes do not, because a failure halfway leaves the Adapted Product in a state nobody asked for.
 
 # Workflow
 

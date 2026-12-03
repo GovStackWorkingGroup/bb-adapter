@@ -91,7 +91,8 @@ requirements:
     statement: "The Adapter treats a coded value from the Adapted Product that has no entry in its code map as an error, and does not pass it to the Consumer unmapped."
     documentation: |
       Condition: when the Target Specification allows an "other" or "unknown" code, the Adapter may return
-      that code instead, and records the unmapped value in its log (TRC-3) without the record's payload.
+      that code instead. It logs the event (TRC-3) with the code list, the field path and the correlation
+      identifier, but not the unmapped value itself, which is payload data under TRC-4.
     api_operation_id:
     test:
   # MAP-8 (working label; the number is issued on acceptance)

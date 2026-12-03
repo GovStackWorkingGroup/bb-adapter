@@ -57,6 +57,9 @@ requirements:
     documentation: |
       Condition: when the Target Specification defines a different response for an operation that an
       implementation does not offer, that response is used instead.
+      Constraint: the Adapter checks credentials (SEC-1) before it checks whether the operation is declared.
+      A request without valid credentials is refused under SEC-1 whatever operation it names, so that
+      unauthenticated callers cannot discover which operations the Adapter declares.
       A Consumer can then tell "not offered by this Adapter" apart from "not found" and from a failure.
     api_operation_id:
     test:
@@ -100,6 +103,25 @@ requirements:
       Consumers of one major version are then unaffected when the Adapter adds support for another.
     api_operation_id:
     test:
+  # EXP-8 (working label; the number is issued on acceptance)
+  - id:
+    status: DRAFT
+    level: REQUIRED
+    observability: AUDITABLE
+    interaction: CONSUMED_API
+    statement: "The Adapter makes at most one state-changing call to the Native API for each request."
+    documentation: |
+      Condition: several state-changing calls are allowed when the Native API executes them as one atomic
+      transaction, such as a batch or transaction endpoint.
+      Two independent writes cannot be made safely in one synchronous exchange: if the second fails, the first
+      must be compensated. That is the job of the Workflow Building Block. An Adapter may read as often as it
+      needs, for example to follow native pages (MAP-9) or to compose a response (Response Composition), and
+      write once.
+      This requirement is in the core, not in the Response Composition extension, so that it binds Adapters
+      that claim only the core.
+      Evidence: the native calls listed for each operation in the Mapping Specification (MGT-1).
+    api_operation_id:
+    test:
 ---
 
 # Description
@@ -108,7 +130,7 @@ Contract Exposure is what a Consumer sees of the Adapter: the Target Specificati
 
 EXP-1 carries the weight of the whole specification. It does not repeat any requirement of the Target Specification. It requires that the Target Specification's own tests pass against the adapted solution, for the operations the Adapter declares. The rest of this document then says how an Adapter must behave to be trusted while doing so.
 
-EXP-5 draws the line between an adapted solution and a native implementation. EXP-6 draws the line between an Adapter and the Workflow Building Block.
+EXP-5 draws the line between an adapted solution and a native implementation. EXP-6 and EXP-8 draw the line between an Adapter and the Workflow Building Block: an Adapter answers in the same exchange, and writes at most once.
 
 # Workflow
 
@@ -118,10 +140,13 @@ sequenceDiagram
   participant A as Adapter
   participant P as Adapted Product
   C->>A: Target Specification request (EXP-2)
-  alt operation not declared
+  A->>A: check credentials (SEC-1)
+  alt no valid credentials
+    A-->>C: refused (SEC-1)
+  else operation not declared
     A-->>C: 501 Not Implemented (EXP-4)
   else declared operation
-    A->>A: check credentials and scopes (Access Mediation)
+    A->>A: check scopes (SEC-2)
     A->>A: validate and translate request (Data Translation)
     A->>P: native call at configured address (EXP-3, EXP-5)
     P-->>A: native response

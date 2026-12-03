@@ -57,10 +57,13 @@ requirements:
   # EVT-5 (working label; the number is issued on acceptance)
   - id:
     status: DRAFT
-    level: RECOMMENDED
+    level: REQUIRED
     observability: OBSERVABLE
     interaction: EVENT
     statement: "The Adapter gives each event an identifier that stays the same when the event is published again, so that a subscriber can discard duplicates."
+    documentation: |
+      REQUIRED because EVT-4 makes publication at-least-once: duplicates will occur, and subscribers need a
+      way to recognise them.
     api_operation_id:
     test:
 ---

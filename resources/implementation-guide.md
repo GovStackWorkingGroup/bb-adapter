@@ -29,7 +29,7 @@ Every approach below can conform. The specification constrains what the Adapter 
 | **Custom code**: a small service, in any language, for one product | Few operations, unusual native protocols (HL7 v2, SOAP, files), teams that want full control | MGT-1 to MGT-3: write the Mapping Specification and tests as you go; they are cheap at the start and expensive later |
 | **API gateway with transformations**: route rewriting and request/response templates | Class 1 and simple Class 2, where an organisation already runs a gateway | MAP-6 and MAP-7 (code maps) and ERR-2 are hard to express in templates; MGT-3 tests are often missing |
 | **Integration platform**: declarative or scripted mappings, connectors, credential store, run history | Class 2 and 3, Event Bridging by webhook or polling, Tenant Routing, teams maintaining many Adapters | EXP-6: platforms that queue work asynchronously by default must be run in synchronous mode; MGT-2: export mappings to version control |
-| **Orchestration language or service bus** | Organisations already standardised on one | The line with Workflow (CMP-3); it is easy to build a process engine where an Adapter was meant |
+| **Orchestration language or service bus** | Organisations already standardised on one | The line with Workflow (EXP-8); it is easy to build a process engine where an Adapter was meant |
 
 In every approach, the deployed, configured whole is the Adapter that is assessed. A platform does not conform on its own; an Adapter built on it does.
 
@@ -49,7 +49,7 @@ This sequence suits a person, and suits an AI coding assistant working with a pe
 
 ### Notes for AI-assisted development
 
-- Give the assistant the requirement files of this specification and of the Target Specification, not only the API descriptions. The requirements carry rules (MAP-5, CMP-3, ERR-5, TRC-4) that an API description does not.
+- Give the assistant the requirement files of this specification and of the Target Specification, not only the API descriptions. The requirements carry rules (MAP-5, EXP-8, ERR-5, TRC-4) that an API description does not.
 - Ask for the Mapping Specification as a separate artefact before any code, and review it. Generated code that follows a reviewed mapping is far easier to check than code whose mapping is implicit.
 - Watch for invented defaults. An assistant asked to make responses validate will fill required fields with plausible values. MAP-5 forbids this; the gap goes in the Adapter Descriptor.
 - Watch for silent retries and queueing added "for resilience". ERR-5 and EXP-6 restrict both.

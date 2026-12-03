@@ -27,7 +27,7 @@ The Adapter Descriptor marks `registerPatient` as `SUPPORTED`. If the registry c
 
 The Target Specification lets a Consumer read a patient together with their appointments in one request. The Adapted Product offers `GET /patient/{id}` and `GET /appointments?patient={id}` separately.
 
-The Adapter claims the Response Composition extension. It makes both calls, composes one response (CMP-1), and returns an error if either call fails (CMP-2). Creating a patient together with a first appointment would need two native writes. Unless the product offers a transaction endpoint, CMP-3 does not allow this, and the Target Specification operation is either declared `NOT_SUPPORTED` or handed to the Workflow Building Block.
+The Adapter claims the Response Composition extension. It makes both calls, composes one response (CMP-1), and returns an error if either call fails (CMP-2). Creating a patient together with a first appointment would need two native writes. Unless the product offers a transaction endpoint, EXP-8 does not allow this, and the Target Specification operation is either declared `NOT_SUPPORTED` or handed to the Workflow Building Block.
 
 ## Document store behind the Document Management API (core and Event Bridging)
 

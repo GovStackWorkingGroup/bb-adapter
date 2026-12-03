@@ -44,9 +44,9 @@ An Adapter is bound to one **Target Specification** (the GovStack specification 
 
 | Part | Functionalities | REQUIRED | RECOMMENDED |
 |---|---|---|---|
-| Core | 7 | 31 | 14 |
-| Response Composition extension | 1 | 3 | 0 |
-| Event Bridging extension | 1 | 4 | 1 |
+| Core | 7 | 32 | 14 |
+| Response Composition extension | 1 | 2 | 0 |
+| Event Bridging extension | 1 | 5 | 0 |
 | Tenant Routing extension | 1 | 3 | 1 |
 
 ## Mapping to Architecture 1.0.0
@@ -56,7 +56,7 @@ An Adapter is bound to one **Target Specification** (the GovStack specification 
 | Class 1: URL rewriting | Core, *Contract Exposure* |
 | Class 2: payload mapping | Core, *Data Translation* and *Error Translation* |
 | Class 3: synchronous one-to-many calls | *Response Composition* extension |
-| Adaptors are synchronous; complex or async work goes to Workflow | EXP-6, ERR-5, CMP-3 |
+| Adaptors are synchronous; complex or async work goes to Workflow | EXP-6, EXP-8, ERR-5 |
 | Adaptors are product-specific; no universal adaptors | *Scope*, *Subject and applicability* |
 | Adaptors should not be used for outbound requests | Kept, with one argued exception (*Event Bridging*); see open questions |
 

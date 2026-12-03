@@ -25,8 +25,8 @@ This draft tests whether the adapter concept can be cast into the functionality 
 ## Requirements
 
 - [ ] **MAP-5 level.** Forbidding invented values is REQUIRED in this draft. Is that too strict for code lists with mandatory "unknown" values?
-- [ ] **CMP-3.** At most one state-changing call per request, unless atomic. Is this the right line between Response Composition and Workflow?
+- [ ] **EXP-8** (formerly CMP-3, moved into the core). At most one state-changing call per request, unless atomic. Is this the right line between an Adapter and Workflow?
 - [ ] **MGT-1 format.** Should the Mapping Specification have a machine-readable schema, so that GovMarket or a test harness can read it? A shared format would also make Adapters portable between platforms.
 - [ ] **Descriptor location.** `/adapter/v1/descriptor` or a well-known URI (`/.well-known/govstack-adapter`)? Should native implementations publish the same descriptor, so that every implementation declares its coverage the same way?
-- [ ] **Mutability.** Which requirements should be `IMMUTABLE`? Candidates: EXP-1, MAP-5, SEC-1, CMP-3.
+- [ ] **Mutability.** Which requirements should be `IMMUTABLE`? Candidates: EXP-1, MAP-5, SEC-1, EXP-8.
 - [ ] **Overlap with the cross-functional requirements.** TRC-1, TRC-3, TRC-5 and SEC-6 extend CFR requirements. They should cite the CFR requirement numbers once those are confirmed.

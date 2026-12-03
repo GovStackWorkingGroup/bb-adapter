@@ -1,0 +1,164 @@
+openapi: 3.1.0
+info:
+  title: GovStack Adapter API
+  version: 0.1.0-draft
+  summary: Descriptor and health operations of the GovStack Adapter Building Block.
+  description: |-
+    DRAFT. An Adapter exposes two APIs:
+
+    1. The API of its **Target Specification**, at the paths that specification defines. That contract is
+       not repeated here; see *Contract Exposure* (EXP-2).
+    2. This small API of its own, which tells Consumers, assessors and operators what the Adapter binds and
+       declares, and whether it can reach its Adapted Product.
+
+    The paths below sit under the reserved prefix `/adapter/v1`, chosen so that they cannot collide with the
+    paths of a Target Specification. Whether a well-known URI would be better is an open question.
+servers:
+  - url: https://adapter.example.gov
+paths:
+  /adapter/v1/descriptor:
+    get:
+      operationId: getAdapterDescriptor
+      summary: Read the Adapter Descriptor
+      description: |-
+        Returns the Adapter Descriptor: the Target Specification and Adapted Product the Adapter binds, the
+        extensions it claims, and the support status of every operation of the Target Specification.
+        Realises DSC-1 to DSC-5 and EVT-3.
+      tags: [Adapter]
+      security: []
+      responses:
+        '200':
+          description: The Adapter Descriptor.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdapterDescriptor'
+  /adapter/v1/health:
+    get:
+      operationId: getAdapterHealth
+      summary: Read the health of the Adapter and its connection to the Adapted Product
+      description: Realises TRC-6.
+      tags: [Adapter]
+      security: []
+      responses:
+        '200':
+          description: The Adapter is running and can reach the Adapted Product.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+        '503':
+          description: The Adapter is running but cannot reach the Adapted Product, or is not ready.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+components:
+  schemas:
+    AdapterDescriptor:
+      type: object
+      required: [targetSpecification, adaptedProduct, extensions, operations]
+      properties:
+        targetSpecification:
+          type: object
+          required: [urn, version]
+          properties:
+            urn:
+              type: string
+              examples: ['govstack:spec:bb:dms']
+            version:
+              type: string
+              examples: ['1.0']
+            apiVersion:
+              type: string
+              description: Version of the Target Specification's API description.
+              examples: ['1.0.0']
+        adaptedProduct:
+          type: object
+          required: [name, testedVersions]
+          properties:
+            name:
+              type: string
+              examples: ['Example Registry']
+            testedVersions:
+              type: array
+              items:
+                type: string
+              examples: [['4.2', '4.3']]
+        mappingSpecification:
+          type: object
+          properties:
+            version:
+              type: string
+              examples: ['2026.11.1']
+            url:
+              type: string
+              format: uri
+        extensions:
+          type: array
+          items:
+            type: string
+            enum: [composition, events, multi-tenancy]
+        operations:
+          type: array
+          description: Every operation of the Target Specification, whether supported or not (DSC-2).
+          items:
+            $ref: '#/components/schemas/OperationSupport'
+        events:
+          $ref: '#/components/schemas/EventSupport'
+    OperationSupport:
+      type: object
+      required: [operationId, support]
+      properties:
+        operationId:
+          type: string
+          description: The operationId in the Target Specification's API description.
+          examples: ['uploadFile']
+        support:
+          type: string
+          enum: [SUPPORTED, PARTIAL, NOT_SUPPORTED]
+        gaps:
+          type: array
+          description: Required when support is PARTIAL (DSC-3).
+          items:
+            type: object
+            required: [element, description]
+            properties:
+              element:
+                type: string
+                description: JSON Pointer into the operation's request or response, a parameter name, or a behaviour.
+                examples: ['/metadata/retentionClass']
+              description:
+                type: string
+                examples: ['The Adapted Product has no retention classes.']
+    EventSupport:
+      type: object
+      description: With the Event Bridging extension (EVT-3, EVT-4).
+      properties:
+        published:
+          type: array
+          items:
+            type: string
+          examples: [['file.created', 'file.deleted']]
+        detection:
+          type: string
+          enum: [NOTIFICATION, POLLING]
+        pollingIntervalSeconds:
+          type: integer
+          minimum: 1
+        catchUpWindowSeconds:
+          type: integer
+          description: How far back changes are still published after the Adapter was unavailable.
+    Health:
+      type: object
+      required: [status, adaptedProduct]
+      properties:
+        status:
+          type: string
+          enum: [UP, DEGRADED, DOWN]
+        adaptedProduct:
+          type: string
+          enum: [REACHABLE, UNREACHABLE]
+        checkedAt:
+          type: string
+          format: date-time

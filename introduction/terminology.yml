@@ -1,0 +1,68 @@
+---
+- entry:
+    designation: Adapter
+    description: |
+      A software component that exposes the API of a Target Specification in front of an Adapted Product and translates
+      between the two, so that the Adapted Product can be used as an implementation of the Target Specification.
+      Note: custom code and a configured integration platform are both Adapters. The configured whole is what is assessed.
+    designated_at: govstack:spec:bb:adapter
+- entry:
+    designation: Target Specification
+    description: The GovStack specification, at a given version, whose API an Adapter exposes.
+    designated_at: govstack:spec:bb:adapter
+- entry:
+    designation: Adapted Product
+    description: The existing software product that an Adapter fronts, and that does the work the Target Specification describes.
+    designated_at: govstack:spec:bb:adapter
+- entry:
+    designation: Native API
+    description: The interface the Adapted Product offers of its own, through which the Adapter reaches it. It may be an HTTP API, a messaging or file interface, or a protocol such as HL7 v2.
+    designated_at: govstack:spec:bb:adapter
+- entry:
+    designation: adapted solution
+    description: An Adapter deployed in front of its Adapted Product, considered as one system. It is what the Target Specification's tests are run against.
+    designated_at: govstack:spec:bb:adapter
+- entry:
+    designation: Consumer
+    description: Any system that calls the Target Specification API exposed by an Adapter, such as a service application, another Building Block or the Workflow Building Block.
+    designated_at: govstack:spec:bb:adapter
+- entry:
+    designation: declared operation
+    description: An operation of the Target Specification that the Adapter Descriptor marks as supported or partially supported.
+    designated_at: govstack:spec:bb:adapter
+- entry:
+    designation: Adapter Descriptor
+    description: A machine-readable document the Adapter publishes that names its Target Specification, its Adapted Product, its Mapping Specification and claimed extensions, and the support status of every operation of the Target Specification.
+    designated_at: govstack:spec:bb:adapter
+- entry:
+    designation: Mapping Specification
+    description: The human-readable document delivered with an Adapter that states, for each declared operation, the native calls the Adapter makes and how each field, code and identifier is mapped.
+    designated_at: govstack:spec:bb:adapter
+- entry:
+    designation: code map
+    description: A table, part of the Mapping Specification, that pairs each value of a code list of the Target Specification with the corresponding value of the Adapted Product.
+    designated_at: govstack:spec:bb:adapter
+- entry:
+    designation: native call
+    description: One request the Adapter sends to the Native API while fulfilling a request from a Consumer.
+    designated_at: govstack:spec:bb:adapter
+- entry:
+    designation: state-changing call
+    description: A native call that creates, changes or deletes data in the Adapted Product.
+    designated_at: govstack:spec:bb:adapter
+- entry:
+    designation: tenant
+    description: A separately configured and separately authorised instance or partition of an Adapted Product, such as one ministry's space in a shared deployment.
+    designated_at: govstack:spec:bb:adapter
+- entry:
+    designation: native implementation
+    description: A software product that implements the API of a GovStack specification itself, without an Adapter.
+    designated_at: govstack:spec:bb:adapter
+- entry:
+    designation: Workflow
+    description: The GovStack Building Block that manages transactions involving several Building Blocks, asynchronous processing, retry, rollback and compensation.
+    designated_at: govstack:spec:bb:workflow
+- entry:
+    designation: Information Mediator
+    description: The GovStack Building Block that transfers information securely between Building Blocks where communication crosses organisational boundaries or the internet.
+    designated_at: govstack:spec:bb:information-mediator

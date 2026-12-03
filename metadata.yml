@@ -1,0 +1,61 @@
+---
+name: Adapter
+abstract: |
+  The Adapter Building Block specifies a software component that lets an existing software product
+  offer the interface of another GovStack specification, its Target Specification, without the
+  product being rewritten. The Adapter exposes the operations of the Target Specification, translates
+  requests and responses between the GovStack contract and the product's own interface, translates
+  errors, keeps the product's credentials and access rules intact, declares exactly which operations it
+  fulfils, and makes every request traceable. Extensions add response composition across several native
+  calls, publication of the Target Specification's events, and routing to several tenants of one product.
+url: https://specs.govstack.global/adapter/
+repository: https://github.com/GovStackWorkingGroup/bb-adapter
+urn: govstack:spec:bb:adapter
+owner_group: govstack:team:architecture # to be confirmed
+versions:
+  - version: 0.1-draft
+    url_suffix: /adapter/0.1-draft
+    release_date:
+    latest: true
+    short_description: First draft casting the adapter concept of the GovStack Architecture 1.0 into the functionality and requirement structure of the Specification Framework.
+
+maturity: 0 # 0,1,2,3,4
+
+# Informative: capabilities carry no requirements. See chapters/functionalities_and_extensions.md
+# of the Specification Framework.
+capabilities:
+  - id: fulfilment
+    title: Contract Fulfilment
+    description: An existing software product offers the interface of a GovStack specification without its source code being changed.
+  - id: replaceability
+    title: Product Replaceability
+    description: A government replaces the software product behind a GovStack interface without changing the services that use it.
+  - id: fidelity
+    title: Faithful Translation
+    description: Data keeps its value and meaning as it passes between the GovStack interface and the software product.
+  - id: protection
+    title: Access Protection
+    description: Data held by the software product is reachable through the GovStack interface only by those entitled to it, and the product's own credentials stay protected.
+  - id: transparency
+    title: Transparent Coverage
+    description: Buyers, assessors and integrators know exactly which parts of a GovStack specification an adapted software product fulfils, and which it does not.
+  - id: traceability
+    title: Traceability
+    description: Every request made through the GovStack interface can be traced to the calls it caused in the software product.
+
+extensions:
+  - id: composition
+    title: Response Composition
+    description: Fulfilling one operation of the Target Specification through several synchronous calls to the native interface, composed into one response.
+    role:
+    requires: []
+  - id: events
+    title: Event Bridging
+    description: Publishing the events the Target Specification defines when the corresponding change happens in the software product.
+    role:
+    requires: []
+  - id: multi-tenancy
+    title: Tenant Routing
+    description: Serving several tenants of one software product through one Adapter, each with its own credentials.
+    role:
+    requires: []

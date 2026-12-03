@@ -12,9 +12,10 @@ requirements:
     level: REQUIRED
     observability: OBSERVABLE
     interaction: SERVICE_API
-    contract: The Target Specification's security schemes; govstack:spec:cfr
+    contract: govstack:spec:cfr
     statement: "The Adapter refuses a request that does not carry valid credentials of the kind the Target Specification requires, without making a native call."
     documentation: |
+      The Target Specification's security schemes define the credentials.
       The Adapter holds credentials that let it act on the Adapted Product. Without this requirement it would
       be a way around the product's access control.
     api_operation_id:
@@ -25,8 +26,8 @@ requirements:
     level: REQUIRED
     observability: OBSERVABLE
     interaction: SERVICE_API
-    contract: The Target Specification's security schemes
     statement: "The Adapter refuses a request whose credentials lack a scope the Target Specification requires for the operation, without making a native call."
+    documentation: The Target Specification's security schemes define the scopes.
     api_operation_id:
     test:
   # SEC-3 (working label; the number is issued on acceptance)

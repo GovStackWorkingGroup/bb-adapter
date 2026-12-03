@@ -12,9 +12,9 @@ requirements:
     level: REQUIRED
     observability: OBSERVABLE
     interaction: SERVICE_API
-    contract: The Target Specification's API description
     statement: "The Adapter accepts each request body that validates against the schema the Target Specification defines for the operation, and translates it into the form the Native API expects."
     documentation: |
+      The schema comes from the Target Specification's API description.
       Class 2 of GovStack Architecture 1.0.0 (payload mapping). The translation may change the data format,
       for example from JSON to XML or to HL7 v2 segments, as well as the structure.
     api_operation_id:
@@ -25,8 +25,8 @@ requirements:
     level: REQUIRED
     observability: OBSERVABLE
     interaction: SERVICE_API
-    contract: The Target Specification's API description
     statement: "The Adapter returns response bodies that validate against the schema the Target Specification defines for the operation and status code."
+    documentation: The schema comes from the Target Specification's API description.
     api_operation_id:
     test:
   # MAP-3 (working label; the number is issued on acceptance)
@@ -126,7 +126,7 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     interaction: SERVICE_API
-    contract: IETF RFC 3339
+    contract: https://www.rfc-editor.org/rfc/rfc3339
     statement: "The Adapter converts dates and times into the format the Target Specification defines, keeping the time zone and the precision the Adapted Product holds."
     documentation: |
       Constraint: a native date and time without a time zone is interpreted in the time zone the Mapping

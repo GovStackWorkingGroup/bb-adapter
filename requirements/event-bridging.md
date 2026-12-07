@@ -13,7 +13,6 @@ requirements:
     level: REQUIRED
     observability: OBSERVABLE
     interaction: EVENT
-    contract: The events defined in the Target Specification
     statement: "The Adapter publishes each event the Target Specification defines for a declared operation when the corresponding change occurs in the Adapted Product."
     documentation: |
       Includes changes made directly in the Adapted Product, not only those made through the Adapter.
@@ -25,7 +24,6 @@ requirements:
     level: REQUIRED
     observability: OBSERVABLE
     interaction: EVENT
-    contract: The events defined in the Target Specification
     statement: "The Adapter publishes each event in the payload format the Target Specification defines, translated with the mappings it uses for responses."
     api_operation_id:
     test:

@@ -1,6 +1,6 @@
 ---
 name: Adapter
-abstract: |
+abstract: >-
   The Adapter Building Block specifies a software component that lets an existing software product
   offer the interface of another GovStack specification, its Target Specification, without the
   product being rewritten. The Adapter exposes the operations of the Target Specification, translates

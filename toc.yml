@@ -22,7 +22,7 @@ toc:
     # Tenant Routing extension
     - tenant-routing.md
   resources:
-    - api.yml
+    - api.md
     - implementation-guide.md
     - examples.md
     - open-questions.md

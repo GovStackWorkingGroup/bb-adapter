@@ -12,7 +12,6 @@ requirements:
     level: REQUIRED
     observability: OBSERVABLE
     interaction: SERVICE_API
-    contract: The Target Specification's compliance tests
     statement: "The adapted solution passes the tests of the Target Specification for every declared operation."
     documentation: |
       This is the requirement that ties the Adapter to its Target Specification. The tests are those the
@@ -28,7 +27,6 @@ requirements:
     level: REQUIRED
     observability: OBSERVABLE
     interaction: SERVICE_API
-    contract: The Target Specification's API description
     statement: "The Adapter exposes each declared operation at the method, path and media type that the Target Specification's API description defines for that operation."
     documentation: |
       Constraint: the base path may be set by the deployment (for example to put several Adapters behind one
@@ -69,9 +67,9 @@ requirements:
     level: REQUIRED
     observability: AUDITABLE
     interaction: CONSUMED_API
-    contract: The Adapted Product's documentation of its Native API
     statement: "The Adapter reaches the Adapted Product only through interfaces the Adapted Product offers without changes to its source code."
     documentation: |
+      Refer to the Adapted Product's documentation of its Native API.
       Interfaces the Adapted Product offers include its documented APIs, protocol endpoints, messaging
       interfaces and documented file import and export. Enabling or configuring such an interface is allowed.
       A product changed in its source code to implement the Target Specification is a native implementation,

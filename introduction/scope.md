@@ -19,6 +19,8 @@ Conformance has two parts:
 
 It is applicable to any software solution claiming conformance to `govstack:spec:bb:adapter`.
 
+This document is guidance for a GovStack-style Adapter. It does not describe every adapter that may be built. Teams will build adapters that go beyond it, for example ones that queue requests or convert between synchronous and asynchronous interfaces, and this document does not forbid them. It states what a component does, and does not do, to be assessed as a GovStack Adapter. Whatever goes beyond it is outside that assessment.
+
 A conformant software solution meets the core of this document. It may also claim one or more of these extensions, and meets every requirement of each extension it claims:
 
 - Response Composition: fulfilling one operation of the Target Specification through several synchronous calls to the native interface, composed into one response.
